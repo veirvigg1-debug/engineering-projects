@@ -1,0 +1,69 @@
+{
+  "verified_traces": 12,
+  "integration_intervals": 14400,
+  "max_temperature_error_K": 4.6371045527848764e-06,
+  "max_species_error_mol_m3": 2.46641548073967e-07,
+  "method": "Independent DOP853 replay of recorded coolant flow and feed inputs; verifies plant trajectories, not independent controller implementation.",
+  "traces": [
+    {
+      "trace": "01_Fixed_flow.csv",
+      "max_species_error_mol_m3": 2.645492713782005e-09,
+      "max_temperature_error_K": 1.8542323232395574e-10
+    },
+    {
+      "trace": "01_PI.csv",
+      "max_species_error_mol_m3": 8.656854788569035e-09,
+      "max_temperature_error_K": 1.945869598785066e-08
+    },
+    {
+      "trace": "02_Fixed_flow.csv",
+      "max_species_error_mol_m3": 4.7954813453543466e-09,
+      "max_temperature_error_K": 9.068116924026981e-09
+    },
+    {
+      "trace": "02_PI.csv",
+      "max_species_error_mol_m3": 6.139316610642709e-09,
+      "max_temperature_error_K": 3.8449911698990036e-08
+    },
+    {
+      "trace": "03_Fixed_flow.csv",
+      "max_species_error_mol_m3": 1.3915268937125802e-09,
+      "max_temperature_error_K": 7.022435966064222e-10
+    },
+    {
+      "trace": "03_PI.csv",
+      "max_species_error_mol_m3": 2.1143364392628428e-08,
+      "max_temperature_error_K": 2.070553364319494e-07
+    },
+    {
+      "trace": "04_Fixed_flow.csv",
+      "max_species_error_mol_m3": 2.270246568514267e-08,
+      "max_temperature_error_K": 3.396115744180861e-08
+    },
+    {
+      "trace": "04_PI.csv",
+      "max_species_error_mol_m3": 2.46641548073967e-07,
+      "max_temperature_error_K": 4.6371045527848764e-06
+    },
+    {
+      "trace": "05_Fixed_flow.csv",
+      "max_species_error_mol_m3": 9.598124961485155e-09,
+      "max_temperature_error_K": 1.8136404378310544e-08
+    },
+    {
+      "trace": "05_PI.csv",
+      "max_species_error_mol_m3": 1.0124836080649402e-08,
+      "max_temperature_error_K": 1.1957143897234346e-07
+    },
+    {
+      "trace": "06_Fixed_flow.csv",
+      "max_species_error_mol_m3": 0.0,
+      "max_temperature_error_K": 0.0
+    },
+    {
+      "trace": "06_PI.csv",
+      "max_species_error_mol_m3": 2.0938955458404962e-08,
+      "max_temperature_error_K": 3.85812199965585e-08
+    }
+  ]
+}

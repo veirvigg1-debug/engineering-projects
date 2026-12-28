@@ -1,0 +1,12 @@
+{
+  "independent_hourly_rows": 1008,
+  "sweep_rows": 2700,
+  "max_residuals": {
+    "water": 8.881784197001252e-16,
+    "electrical": 0.0,
+    "thermal": 0.0,
+    "battery": 0.0,
+    "production": 0.0,
+    "annual_cost": 2.9103830456733704e-11
+  }
+}

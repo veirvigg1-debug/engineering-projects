@@ -1,0 +1,25 @@
+{
+  "density_kg_m3": 1.204,
+  "dynamic_viscosity_Pa_s": 1.81e-05,
+  "roughness_m": 0.00015,
+  "lengths_m": [
+    5.0,
+    10.0,
+    15.0,
+    20.0
+  ],
+  "minor_loss_K": 1.5,
+  "total_flow_m3_s": 0.12,
+  "baseline_diameters_m": [
+    0.125,
+    0.125,
+    0.125,
+    0.125
+  ],
+  "candidate_diameters_m": [
+    0.1,
+    0.125,
+    0.15,
+    0.175
+  ]
+}

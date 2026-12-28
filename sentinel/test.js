@@ -1,0 +1,9 @@
+const M=require('./model.js'), fs=require('fs'), assert=require('node:assert/strict');
+const p=M.P; const b=M.steady(296.6);
+let C=.87725294608097,T=324.475443431599;let steadyResidual=M.rhs(C,T,100,350,270,50000);
+let traj=[]; for(let i=0;i<=500;i++){if(i%5===0)traj.push({t:i*.01,C,T});[C,T]=M.rk(C,T,100,350,290,50000,.01);}
+let scenarios=[];
+for(let fault of Object.keys(M.labels)){let s=M.init(),hist=[],detect=null,trip=null,peak=s.T;for(let i=0;i<1500;i++){if(i===250)s.fault=fault;M.step(s);peak=Math.max(peak,s.T);if(i>=250&&s.diag!=='Nominal'&&detect===null)detect=s.t-5;if(s.tripped&&trip===null)trip=s.t;if(i%10===0)hist.push({t:s.t,T:s.T,sensor:s.sensor,C:s.C,cmd:s.cmd,Tc:s.Tc,conversion:s.conversion,q:s.q,UA:s.uaEst,diag:s.diag});assert(s.C>=0&&s.C<=1.000001&&Number.isFinite(s.T));}scenarios.push({fault,detect,trip,peak,finalT:s.T,finalC:s.C,diag:s.diag,hist});}
+for(const s of scenarios.filter(x=>x.fault!=='none'))assert(s.detect!==null, s.fault); assert(scenarios.find(x=>x.fault==='trip').trip!==null);
+const opts=M.optimize(8);assert(opts.length>0);const base=M.init();let comparison=[];for(let mode of ['auto','manual']){let s=M.init(),IAE=0,peak=s.T; s.mode=mode;for(let i=0;i<1000;i++){if(i===250)s.fault='feed';M.step(s);if(i>=250)IAE+=Math.abs(s.T-s.sp)*p.dt;peak=Math.max(peak,s.T)}comparison.push({mode,IAE,peak,finalT:s.T})}assert(comparison[0].IAE<comparison[1].IAE);
+let result={comparison,reference:{T:296.6,C:.989,Tc:270,steadyResidual,predictedC:b.C,predictedTc:b.Tc},trajectory:traj,scenarios,base:{T:base.T,C:base.C,conversion:base.conversion,power:base.power,product:base.product,intensity:base.intensity,heat:base.heat},best:opts[0],options:opts};fs.writeFileSync('results.json',JSON.stringify(result,null,2));console.log(JSON.stringify({scenarios:scenarios.map(({hist,...x})=>x),base:result.base,best:result.best},null,2));

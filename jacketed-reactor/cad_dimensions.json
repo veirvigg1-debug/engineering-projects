@@ -1,0 +1,9 @@
+{
+  "components": 21,
+  "nominal_vessel_capacity_L": 127.62720155208534,
+  "working_volume_L": 100.0,
+  "nominal_liquid_height_mm": 509.29581789406507,
+  "jacket_volume_L": 14.652388136342811,
+  "internals_displacement": "Ignored in the nominal fill-height calculation",
+  "scope": "Concept geometry; no pressure, agitation, sealing or fabrication qualification"
+}

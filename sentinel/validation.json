@@ -1,0 +1,12 @@
+{
+  "reference_steady_C": 0.9890068608393979,
+  "reference_steady_T": 296.61658587013545,
+  "published_rounded_C": 0.989,
+  "published_rounded_T": 296.6,
+  "max_abs_C_error": 4.001132758446602e-12,
+  "max_abs_T_error_K": 5.887955012440216e-09,
+  "sample_count": 101,
+  "reference_solver": "SciPy DOP853 (rtol 1e-12, atol 1e-13)",
+  "js_solver": "RK4 step 0.01 model min",
+  "source": "https://gekko.apmonitor.com/prism/uploads/Projects/cache_nonlinear_models_2008.pdf"
+}

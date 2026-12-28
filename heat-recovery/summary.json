@@ -1,0 +1,48 @@
+{
+  "screened_cases": 360,
+  "target": {
+    "length_m": 52.383280482214374,
+    "U_W_m2_K": 1000,
+    "area_m2": 4.18,
+    "heat_recovered_kW": 130.69440345799563,
+    "hot_outlet_C": 48.73339630191492,
+    "cold_outlet_C": 46.05550308173756,
+    "hot_pressure_drop_kPa": 164.7359073833412,
+    "cold_pressure_drop_kPa": 13.228588251693711,
+    "pump_electric_kW": 0.2784187040008843,
+    "gross_savings_USD_per_year": 30751.6243430578,
+    "pump_electric_USD_per_year": 133.64097792042446,
+    "net_energy_savings_USD_per_year": 30617.983365137374,
+    "hot_Re": 57612.649083039025,
+    "cold_Re": 19613.44613199224,
+    "hot_velocity_m_s": 2.612131461250058,
+    "cold_velocity_m_s": 0.7251937872790688
+  },
+  "one_metre": {
+    "length_m": 1,
+    "U_W_m2_K": 1000,
+    "area_m2": 0.07979645340118074,
+    "heat_recovered_kW": 4.7054416651901825,
+    "hot_outlet_C": 78.87429625234685,
+    "cold_outlet_C": 20.93808645637763,
+    "hot_pressure_drop_kPa": 3.144818458616271,
+    "cold_pressure_drop_kPa": 0.25253455167217326,
+    "pump_electric_kW": 0.005315029937756865,
+    "gross_savings_USD_per_year": 1107.1627447506314,
+    "pump_electric_USD_per_year": 2.551214370123295,
+    "net_energy_savings_USD_per_year": 1104.6115303805082,
+    "hot_Re": 57612.649083039025,
+    "cold_Re": 19613.44613199224,
+    "hot_velocity_m_s": 2.612131461250058,
+    "cold_velocity_m_s": 0.7251937872790688
+  },
+  "assumptions": {
+    "roughness_m": 1.5e-06,
+    "pump_efficiency": 0.65,
+    "hours_per_year": 4000,
+    "electricity_per_kWh": 0.12,
+    "fuel_per_kWh": 0.05,
+    "boiler_efficiency": 0.85
+  },
+  "scope": "Concept constant-U screen; excludes fittings, pump curves, capital cost, fouling, and lifecycle economics. Annulus hydraulic-diameter friction approximation."
+}

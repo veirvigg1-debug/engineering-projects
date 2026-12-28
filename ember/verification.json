@@ -1,0 +1,8 @@
+{
+  "python_javascript_max_difference_kWh": 1.4210854715202004e-14,
+  "energy_balance_residual_kWh": 1.3677947663381929e-13,
+  "hold_analytic_relative_error_percent": 0.00011111516699083308,
+  "useful_energy_dt10_kWh": 65.15475602140758,
+  "useful_energy_dt2_kWh": 65.1221303882209,
+  "time_step_relative_difference_percent": 0.050099149079103567
+}

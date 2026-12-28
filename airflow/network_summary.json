@@ -1,0 +1,49 @@
+{
+  "study_type": "New illustrative Python analysis, not an Aspen Plus execution",
+  "baseline": {
+    "diameters_m": [
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "flow_m3_s": [
+      0.03751160484175734,
+      0.031176301014064326,
+      0.02710076756835595,
+      0.024211326575822378
+    ],
+    "pressure_Pa": 14.545766119335509,
+    "max_flow_deviation_pct": 25.038682805857814,
+    "mass_balance_residual_m3_s": 1.3877787807814457e-17,
+    "pressure_residual_Pa": 1.6697754290362354e-12,
+    "minimum_Re": 16404.636192666807
+  },
+  "best_balance_among_256": {
+    "diameters_m": [
+      0.15,
+      0.15,
+      0.175,
+      0.175
+    ],
+    "flow_m3_s": [
+      0.03097232572522569,
+      0.026011249394595187,
+      0.033112318594955344,
+      0.029904106285223758
+    ],
+    "pressure_Pa": 4.5426493052095624,
+    "max_flow_deviation_pct": 13.295835351349371,
+    "mass_balance_residual_m3_s": 1.3877787807814457e-17,
+    "pressure_residual_Pa": 1.758593271006248e-13,
+    "minimum_Re": 14472.741647817364
+  },
+  "relative_imbalance_reduction_pct": 46.89882269590154,
+  "verification": {
+    "cases_checked": 256,
+    "max_mass_residual_m3_s": 2.7755575615628914e-17,
+    "max_pressure_residual_Pa": 5.46158673842001e-11,
+    "independent_solver_max_flow_difference_m3_s": 1.1622647289044608e-15,
+    "minimum_Re_all_cases": 6037.143184879286
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "rows": 5184,
+  "water_balance_max_m3_d": 2.842170943040401e-14,
+  "salt_balance_max_kg_d": 9.313225746154785e-13,
+  "independent_root_solve_cp": 52.30060919120744,
+  "independent_pressure_bar": 14.58807555011471,
+  "field_context": {
+    "permeate_gpm_reported": 15,
+    "recovery_reported": 0.4,
+    "implied_feed_gpm": 37.5,
+    "implied_reject_gpm": 22.5,
+    "average_first_pass_TDS_mg_L_reported": 554,
+    "average_second_pass_TDS_mg_L_reported": 14
+  }
+}

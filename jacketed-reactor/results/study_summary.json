@@ -1,0 +1,168 @@
+{
+  "reaction": "Hypothetical A -> B, first order, exothermic",
+  "initial_states": {
+    "A_mol_m3": 400.0,
+    "B_mol_m3": 600.0,
+    "reactor_K": 330.0,
+    "jacket_K": 312.0
+  },
+  "nominal_coolant_kg_s": 0.10132282578103012,
+  "residence_time_s": 500.0,
+  "working_liquid_height_mm": 509.29581789406507,
+  "cad_jacket_volume_m3": 0.014652388136342811,
+  "jacket_heat_transfer_area_m2": 0.7049733914655496,
+  "assumed_UA_W_K": 400.0,
+  "implied_assumed_U_W_m2_K": 567.3973015753844,
+  "selected_tuning": {
+    "Kp_kg_s_K": 0.12,
+    "Ti_s": 60.0,
+    "mean_IAE_K_s": 232.04376690274884
+  },
+  "tuning_scenario_evaluations": 48,
+  "performance": [
+    {
+      "scenario": "Feed concentration +30%",
+      "controller": "Fixed flow",
+      "post_event_IAE_K_s": 3005.9305152606294,
+      "peak_reactor_C": 59.36002460301182,
+      "peak_target_error_K": 2.5100246030118,
+      "recovery_to_0_5K_s": null,
+      "final_reactor_C": 59.36002460301182,
+      "final_A_mol_m3": 478.60677615565965,
+      "final_B_mol_m3": 813.1961071100901,
+      "max_coolant_command_kg_s": 0.10132282578103012
+    },
+    {
+      "scenario": "Feed concentration +30%",
+      "controller": "PI",
+      "post_event_IAE_K_s": 99.93952145654106,
+      "peak_reactor_C": 57.055508515692736,
+      "peak_target_error_K": 0.20550851569271344,
+      "recovery_to_0_5K_s": 0.0,
+      "final_reactor_C": 56.853405167034964,
+      "final_A_mol_m3": 519.7587001606447,
+      "final_B_mol_m3": 772.0441831051048,
+      "max_coolant_command_kg_s": 0.20874278726705714
+    },
+    {
+      "scenario": "Coolant inlet +10 K",
+      "controller": "Fixed flow",
+      "post_event_IAE_K_s": 3015.2653500483893,
+      "peak_reactor_C": 59.13699274450556,
+      "peak_target_error_K": 2.2869927445055396,
+      "recovery_to_0_5K_s": null,
+      "final_reactor_C": 59.13699274450556,
+      "final_A_mol_m3": 370.70475186352127,
+      "final_B_mol_m3": 629.2952481364787,
+      "max_coolant_command_kg_s": 0.10132282578103012
+    },
+    {
+      "scenario": "Coolant inlet +10 K",
+      "controller": "PI",
+      "post_event_IAE_K_s": 226.07702245522285,
+      "peak_reactor_C": 57.246005505838355,
+      "peak_target_error_K": 0.39600550583833183,
+      "recovery_to_0_5K_s": 0.0,
+      "final_reactor_C": 56.797828320301164,
+      "final_A_mol_m3": 400.3093149412973,
+      "final_B_mol_m3": 599.6906850587021,
+      "max_coolant_command_kg_s": 0.3423109063462616
+    },
+    {
+      "scenario": "Feed temperature +5 K",
+      "controller": "Fixed flow",
+      "post_event_IAE_K_s": 6460.0337904231965,
+      "peak_reactor_C": 61.49243520284688,
+      "peak_target_error_K": 4.642435202846855,
+      "recovery_to_0_5K_s": null,
+      "final_reactor_C": 61.49243520284688,
+      "final_A_mol_m3": 341.6527015775633,
+      "final_B_mol_m3": 658.3472984224372,
+      "max_coolant_command_kg_s": 0.10132282578103012
+    },
+    {
+      "scenario": "Feed temperature +5 K",
+      "controller": "PI",
+      "post_event_IAE_K_s": 370.11475679648254,
+      "peak_reactor_C": 57.693333023209334,
+      "peak_target_error_K": 0.8433330232093112,
+      "recovery_to_0_5K_s": 350.0,
+      "final_reactor_C": 56.87604342697966,
+      "final_A_mol_m3": 399.5658551094938,
+      "final_B_mol_m3": 600.4341448905059,
+      "max_coolant_command_kg_s": 0.5
+    },
+    {
+      "scenario": "Cooling interruption",
+      "controller": "Fixed flow",
+      "post_event_IAE_K_s": 4276.067714100998,
+      "peak_reactor_C": 62.24284683729309,
+      "peak_target_error_K": 5.392846837293064,
+      "recovery_to_0_5K_s": 1148.0,
+      "final_reactor_C": 57.28936435529363,
+      "final_A_mol_m3": 389.48294095201686,
+      "final_B_mol_m3": 610.5170590479831,
+      "max_coolant_command_kg_s": 0.10132282578103012
+    },
+    {
+      "scenario": "Cooling interruption",
+      "controller": "PI",
+      "post_event_IAE_K_s": 2815.6199273684665,
+      "peak_reactor_C": 62.125188919709444,
+      "peak_target_error_K": 5.2751889197094215,
+      "recovery_to_0_5K_s": 1118.0,
+      "final_reactor_C": 56.71404374811232,
+      "final_A_mol_m3": 402.9184142955503,
+      "final_B_mol_m3": 597.0815857044499,
+      "max_coolant_command_kg_s": 0.5
+    },
+    {
+      "scenario": "Coolant inlet +20 K",
+      "controller": "Fixed flow",
+      "post_event_IAE_K_s": 6020.025380626748,
+      "peak_reactor_C": 61.40704875871211,
+      "peak_target_error_K": 4.557048758712085,
+      "recovery_to_0_5K_s": null,
+      "final_reactor_C": 61.40704875871211,
+      "final_A_mol_m3": 342.8010032035357,
+      "final_B_mol_m3": 657.1989967964641,
+      "max_coolant_command_kg_s": 0.10132282578103012
+    },
+    {
+      "scenario": "Coolant inlet +20 K",
+      "controller": "PI",
+      "post_event_IAE_K_s": 3114.370963566989,
+      "peak_reactor_C": 58.973180687414924,
+      "peak_target_error_K": 2.1231806874149015,
+      "recovery_to_0_5K_s": null,
+      "final_reactor_C": 58.973180687414924,
+      "final_A_mol_m3": 372.5360369764309,
+      "final_B_mol_m3": 627.4639630235696,
+      "max_coolant_command_kg_s": 0.5
+    },
+    {
+      "scenario": "Setpoint +3 K",
+      "controller": "Fixed flow",
+      "post_event_IAE_K_s": 5400.0,
+      "peak_reactor_C": 56.85000000000002,
+      "peak_target_error_K": 3.0,
+      "recovery_to_0_5K_s": null,
+      "final_reactor_C": 56.85000000000002,
+      "final_A_mol_m3": 400.0,
+      "final_B_mol_m3": 600.0,
+      "max_coolant_command_kg_s": 0.10132282578103012
+    },
+    {
+      "scenario": "Setpoint +3 K",
+      "controller": "PI",
+      "post_event_IAE_K_s": 998.8180027167627,
+      "peak_reactor_C": 60.22286642165801,
+      "peak_target_error_K": 3.0,
+      "recovery_to_0_5K_s": 672.0,
+      "final_reactor_C": 60.010582534223204,
+      "final_A_mol_m3": 360.22758681076397,
+      "final_B_mol_m3": 639.7724131892359,
+      "max_coolant_command_kg_s": 0.1374336025218208
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "side_m": 0.02,
+  "length_m": 2.0,
+  "pressure_gradient_Pa_m": 0.5,
+  "pressure_drop_Pa": 1.0,
+  "analytic_mean_velocity_m_s": 0.3883342955013566,
+  "finest": {
+    "intervals_per_side": 128,
+    "unknowns": 16129,
+    "mean_velocity_m_s": 0.38825724996709726,
+    "flow_m3_s": 0.0001553028999868389,
+    "Re": 516.5322971937957,
+    "relative_mean_error_pct": 0.019840002583312304,
+    "relative_linear_residual": 3.804268635576591e-12
+  },
+  "scope": "Fully developed laminar square duct benchmark; not a turbulent manifold simulation."
+}
