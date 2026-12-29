@@ -25,11 +25,11 @@ H(f)-1=\frac{ia\omega(\tau_2-\tau_1)}{(1+i\omega\tau_1)(1+i\omega\tau_2)}.
 The two modes cancel at DC: $`H(0)=1`$. At very high frequencies, $`H(f)\to 1`$. At intermediate frequencies they need not cancel.
 
 ```math
-\operatorname{Re}(H-1)=a\left[\frac{1}{1+\omega^2\tau_1^2}-\frac{1}{1+\omega^2\tau_2^2}\right]
+\mathrm{Re}(H-1)=a\left[\frac{1}{1+\omega^2\tau_1^2}-\frac{1}{1+\omega^2\tau_2^2}\right]
 ```
 
 ```math
-\operatorname{Im}(H-1)=a\omega\left[\frac{\tau_2}{1+\omega^2\tau_2^2}-\frac{\tau_1}{1+\omega^2\tau_1^2}\right].
+\mathrm{Im}(H-1)=a\omega\left[\frac{\tau_2}{1+\omega^2\tau_2^2}-\frac{\tau_1}{1+\omega^2\tau_1^2}\right].
 ```
 
 Taking the squared magnitude,
@@ -59,10 +59,10 @@ For the standard experiment, $`a=0.01`$, $`\tau_1=3.16227766`$ s and $`\tau_2=10
 R10 models corrected complex spectra at each frequency $`f_j`$:
 
 ```math
-Y_j=H_jD_j+s\max(|H_jD_j|,0.1)(\epsilon_{rj}+i\epsilon_{ij}),\quad s=\sqrt{\frac{2}{r}}\sigma.
+Y_j=H_jD_j+s\max(|H_jD_j|,0.1)(\epsilon_{rj}+i\epsilon_{ij}),\quad s=\sigma\sqrt{\frac{2}{r}}.
 ```
 
-Here $`r`$ is repeat count, $`\sigma`$ is the per-quadrature fractional noise of an individual modeled channel before averaging, and the two errors are independent standard normal variates. The factor of two in the variance approximates independent primary and reference noise. R10 uses this additive corrected-spectrum approximation, not R9's exact noisy complex ratio. A residual timing offset $`\delta`$ produces $`D_j=e^{-i\omega_j\delta}`$; a lag mismatch also contributes $`(1+i\omega_j t)/(1+i\omega_j 1.2t)`$. The timing error is shared across the frequencies of an episode, not independent per point. In the standard benchmark, the offset is drawn uniformly over ±0.001 s; the clock-drift control adds an independent offset drawn over the same range. In the lag-mismatch control, the lag is 0.01 s multiplied by exp(U), where U is uniform on [−1.1, 1.1].
+Here $`r`$ is repeat count, $`\sigma`$ is the per-quadrature fractional noise of an individual modeled channel before averaging, and the two errors are independent standard normal variates. The square root applies to the entire fraction 2/r, so the modeled per-quadrature variance factor is 2σ²/r. The factor of two approximates independent primary and reference noise. R10 uses this additive corrected-spectrum approximation, not R9's exact noisy complex ratio. A residual timing offset $`\delta`$ produces $`D_j=e^{-i\omega_j\delta}`$; a lag mismatch also contributes $`(1+i\omega_j t)/(1+i\omega_j 1.2t)`$. The timing error is shared across the frequencies of an episode, not independent per point. In the standard benchmark, the offset is drawn uniformly over ±0.001 s; the clock-drift control adds an independent offset drawn over the same range. In the lag-mismatch control, the lag is 0.01 s multiplied by exp(U), where U is uniform on [−1.1, 1.1].
 
 Nominal fractional noise is 0.005; stress noise is 0.00625. Synthetic target amplitudes share a common uniform scale factor between 0.75 and 1.25; time constants independently receive multiplicative factors exp(U), where U is uniform on [−0.25, 0.25]. Same-sign alternative-response controls use three amplitudes of common sign, each with magnitude uniformly drawn from 0.005 to 0.15, and independent log-uniform time constants from min(τ₁, τ₂)/30 to 30 max(τ₁, τ₂), fixed across candidate windows. This tests robustness to a stipulated population rather than proving accuracy in a plant.
 
@@ -72,16 +72,20 @@ For a conservative timing guard, the implementation subtracts the allowance
 B_j=(|Y_j|+4s\max(|Y_j|,0.1))\min(2,\omega_j\delta_{\mathrm{bound}}).
 ```
 
-The sign guard requires both a positive and a negative lobe, each supported by at least two neighboring frequency samples. With frequency indices from 0 to N−1, define $`z_{qj}=(q\operatorname{Im}Y_j-B_j)/m_j`$, where $`q=\pm1`$ and $`m_j=s\max(|Y_j|,0.1)`$. Its exact score is
+The sign guard requires both a positive and a negative lobe, each supported by at least two neighboring frequency samples. With frequency indices from 0 to N−1, define $`z_{qj}=(q\mathrm{Im}Y_j-B_j)/m_j`$, where $`q=\pm1`$ and $`m_j=s\max(|Y_j|,0.1)`$. Its exact score is
 
 ```math
-S_{\mathrm{sign}}=\min_{q\in\{-1,+1\}}\max_{0\le j<N-1}\min(z_{qj},z_{q,j+1}).
+P_q=\max_{j=0,\ldots,N-2}\min(z_{qj},z_{q,j+1})
 ```
 
-The coherent guard instead pools weighted evidence separately in the two predicted lobes. With $`h_j=\operatorname{Im}H(f_j)`$ and $`m_j=s\max(|Y_j|,0.1)`$, define for each sign $`q\in\{-1,+1\}`$
+```math
+S_{\mathrm{sign}}=\min(P_{+1},P_{-1}).
+```
+
+The coherent guard instead pools weighted evidence separately in the two predicted lobes. With $`h_j=\mathrm{Im}H(f_j)`$ and $`m_j=s\max(|Y_j|,0.1)`$, let the sign q take the values +1 and −1, and define
 
 ```math
-w_{qj}=\max(qh_j,0),\quad L_q=\frac{\sum_j w_{qj}(q\operatorname{Im}Y_j-B_j)/m_j}{\sqrt{\sum_j w_{qj}^2}}.
+w_{qj}=\max(qh_j,0),\quad L_q=\frac{\sum_j w_{qj}(q\mathrm{Im}Y_j-B_j)/m_j}{\sqrt{\sum_j w_{qj}^2}}.
 ```
 
 The coherent score is $`\min(L_+,L_-)`$ when both template lobes exist (the implementation assigns a large negative sentinel when a lobe has effectively zero template norm). These fixed mathematical guards are comparison baselines, not learned models.
@@ -148,16 +152,18 @@ The selected design uses 13 frequencies from 0.001378605827 to 0.4640150835 Hz, 
 | Wide / coherent guard | 1,620 | 94.53% | 91.53% | 0.63% |
 | Wide / physics ridge | 1,620 | 98.60% | 97.90% | 0.47% |
 
-The selected design uses **84.15% fewer modeled observations** than the baseline and **95.19% fewer** than the wide design. The reduction is calculated as:
+The selected design uses **84.15% fewer modeled observations** than the baseline and **95.19% fewer** than the wide design. The percentage reduction is calculated as 100 times the fractional reduction:
 
 ```math
-100\left(1-\frac{C_{\mathrm{selected}}}{C_{\mathrm{reference}}}\right)\%
-``` These are observation-count reductions, not measured energy or time savings.
+R=100\left(1-\frac{C_{\mathrm{selected}}}{C_{\mathrm{reference}}}\right)
+```
+
+Here R is expressed in percent. These are observation-count reductions, not measured energy or time savings.
 
 For an observed success proportion $`\hat p=k/n`$, the individual two-sided Wilson 95% interval is
 
 ```math
-\frac{\hat p+z^2/(2n)\ \pm\ z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n},\quad z=1.96.
+\frac{\hat p+z^2/(2n)\pm z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n},\quad z=1.96.
 ```
 
 Three validation batches of 1,000 episodes per case per condition yielded 2,984/3,000 nominal detections, 2,924/3,000 stress detections and at most 16/3,000 false detections among ordinary controls. The individual lower detection bounds are 99.14% and 96.84%; the worst individual upper false-positive bound is 0.865%. The maximum ordinary false-positive count occurs in the stressed clean control. Wilson intervals are descriptive pooled binomial intervals; episodes within a batch share a fitted model and threshold, so these do not account for between-fit variability. They are not simultaneous guarantees, nor proof of generalization to physical experiments.
